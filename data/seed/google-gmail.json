@@ -1,0 +1,209 @@
+{
+  "slug": "google-gmail",
+  "app": "Google (Gmail / Drive)",
+  "website": "https://developers.google.com",
+  "mode": "seed",
+  "generated_at": "2026-12-07",
+  "last_checked": "2026-12-07",
+  "verdict": {
+    "difficulty": "hard",
+    "time": {
+      "min_days": 14,
+      "max_days": 90,
+      "basis": "inferred"
+    },
+    "effort": "high",
+    "summary": "Creating the OAuth client is instant, but Gmail scopes beyond the narrow ones are sensitive or restricted and need Google's verification before the public can use your app. If the app reads or stores restricted data on a server, Google also requires an annual security assessment by an approved third party, which is the long pole.",
+    "biggest_blocker": "Restricted-scope verification plus the annual third-party security assessment; until then an unverified app is capped at 100 users.",
+    "ev": {
+      "level": "sourced",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "note": "Verification and assessment are documented; the 14-90 day range is an inferred estimate (Google says restricted verification can take several weeks)."
+    }
+  },
+  "path": [
+    {
+      "step": "Pick the narrowest Gmail scope",
+      "detail": "Ask for least privilege. Google's FAQ says gmail.send (sensitive) replaces SMTP; IMAP/SMTP needs the restricted https://mail.google.com/ scope. An agent can draft the scope analysis; you decide.",
+      "owner": "you",
+      "est": "1 hour",
+      "ev": {
+        "level": "sourced",
+        "url": "https://support.google.com/cloud/answer/13463817",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Create a Cloud project and configure the OAuth consent screen",
+      "detail": "Declare every scope on the Data Access page; Google groups them as sensitive or restricted. Needs your Google account.",
+      "owner": "you",
+      "est": "30 min",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Build and test in Testing mode",
+      "detail": "Testing is limited to 100 listed test users, and authorizations (including refresh tokens) expire after seven days.",
+      "owner": "agent",
+      "est": "1-3 days",
+      "ev": {
+        "level": "sourced",
+        "url": "https://support.google.com/cloud/answer/15549945",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Publish a home page and Limited-Use-compliant privacy policy",
+      "detail": "Home page must be public; privacy policy must be on the same domain, linked on the consent screen, and comply with the API Services User Data Policy. An agent can draft; you review for accuracy.",
+      "owner": "you",
+      "est": "1-3 days",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Submit for verification",
+      "detail": "Brand verification typically takes 2-3 business days; scope verification follows.",
+      "owner": "you",
+      "est": "1 day",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Wait for review and the security assessment",
+      "detail": "Restricted data accessed from or through a server needs an annual assessment from a Google-approved assessor (CASA framework).",
+      "owner": "provider_wait",
+      "est": "weeks",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "OAuth consent screen verification",
+      "required": true,
+      "note": "Required for sensitive and restricted scopes unless an exception applies (personal use, dev/test, internal use, domain-wide installation).",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "Public home page and privacy policy",
+      "required": true,
+      "note": "Same-domain policy linked on the consent screen and compliant with Limited Use.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "Annual security assessment",
+      "required": false,
+      "note": "Required for restricted scopes when data is accessed from or through a server; repeat at least every 12 months.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "Demo video",
+      "required": false,
+      "note": "Often requested in practice, but I did not find it in the pages read.",
+      "ev": {
+        "level": "uncertain",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "note": "Not found on the pages read; check Google's submission form."
+      }
+    }
+  ],
+  "scopes_gotchas": [
+    {
+      "text": "Testing status caps you at 100 test users, and authorizations expire after seven days (including refresh tokens). Plan to publish before real use.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://support.google.com/cloud/answer/15549945",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Sensitive/restricted scopes shown before verification trigger the 'unverified app' warning and a lifetime cap of 100 new users that cannot be reset.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://support.google.com/cloud/answer/15549945",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "gmail.send is sensitive; https://mail.google.com/ (needed for IMAP/SMTP) is restricted. Exactly which Gmail read scopes are restricted should be checked in Google's scope list.",
+      "ev": {
+        "level": "uncertain",
+        "url": "https://support.google.com/cloud/answer/13463817",
+        "note": "Read-scope classification not confirmed on the pages read."
+      }
+    },
+    {
+      "text": "Workspace admins can still block or limit any app, even a verified one.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview?hl=en",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Adding a new restricted scope later may require reassessment.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "if_blocked": [
+    {
+      "text": "Request the minimum scope. Google's own example is not asking for full mailbox access if you only send occasionally.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Internal-only or domain-wide installation uses can qualify for exceptions to verification.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "While waiting, a managed OAuth app from an integration platform can unblock development, with that platform's branding. Not verified here.",
+      "ev": {
+        "level": "uncertain",
+        "url": "",
+        "note": "Fallback suggestion, not from Google docs."
+      }
+    }
+  ],
+  "tested_notes": "Pages read on 2026-12-07. No setup was performed hands-on, so nothing is marked tested. Time estimates are not published by the provider unless stated.",
+  "sources": [
+    "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+    "https://support.google.com/cloud/answer/13463817",
+    "https://support.google.com/cloud/answer/15549945",
+    "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview?hl=en"
+  ]
+}

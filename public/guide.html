@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OAuth guide</title><link rel="stylesheet" href="/style.css"></head><body>
+<a href="/">← Library</a><div id="app" style="margin-top:12px">Loading…</div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const icon={tested:'✅ tested',sourced:'📄 sourced',uncertain:'❓ uncertain'};
+const own={agent:'🤖 Agent can do',you:'👤 You must do',provider_wait:'⏳ Provider wait'};
+const ev=e=>!e?'':`<div class="ev">${icon[e.level]||icon.uncertain}${e.url?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">source</a>`:''}${e.note?' · '+esc(e.note):''}</div>`;
+fetch('/api/guide/'+location.pathname.split('/').pop()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(g=>{
+document.title=g.app+' OAuth guide';const v=g.verdict||{},t=v.time||{};
+const all=[];(function w(o){if(Array.isArray(o))o.forEach(w);else if(o&&typeof o==='object'){if(o.ev)all.push(o.ev.level);Object.values(o).forEach(w)}})(g);
+const c=l=>all.filter(x=>x===l).length;
+document.getElementById('app').innerHTML=`
+<h1>${esc(g.app)} <span class="pill ${esc(v.difficulty)}">${esc(v.difficulty)}</span></h1>
+<div class="mut">${esc(g.website)} · ${g.mode==='live'?'Live agent-generated':'Curated seed'} · last checked ${esc(g.last_checked)}</div>
+<div class="card"><b>Verdict</b><p>${esc(v.summary)}</p>
+<p><b>Time:</b> ${esc(t.min_days)}–${esc(t.max_days)} days <span class="mut">(basis: ${esc(t.basis)} — estimate)</span> · <b>Effort:</b> ${esc(v.effort)}</p>
+<p><b>Biggest blocker:</b> ${esc(v.biggest_blocker)}</p>${ev(v.ev)}
+<div class="ev">Evidence mix: ✅ ${c('tested')} tested · 📄 ${c('sourced')} sourced · ❓ ${c('uncertain')} uncertain</div></div>
+<h2>Path to launch</h2>${(g.path||[]).map((s,i)=>`<div class="step"><b>${i+1}</b><div><b>${esc(s.step)}</b> <span class="pill">${own[s.owner]||''}</span> <span class="mut">${esc(s.est)}</span><br>${esc(s.detail)}${ev(s.ev)}</div></div>`).join('')}
+<h2>Requirements</h2>${(g.requirements||[]).map(r=>`<div class="card"><b>${esc(r.item)}</b> ${r.required?'(required)':'(sometimes)'}<br>${esc(r.note)}${ev(r.ev)}</div>`).join('')}
+<h2>Scopes &amp; gotchas</h2>${(g.scopes_gotchas||[]).map(x=>`<div class="card">${esc(x.text)}${ev(x.ev)}</div>`).join('')}
+<h2>If you get blocked</h2>${(g.if_blocked||[]).map(x=>`<div class="card">${esc(x.text)}${ev(x.ev)}</div>`).join('')}
+<h2>What was actually tested</h2><div class="card">${esc(g.tested_notes)}</div>
+<h2>Sources</h2><ul>${(g.sources||[]).map(s=>`<li><a href="${esc(s)}" target="_blank" rel="noopener">${esc(s)}</a></li>`).join('')}</ul>`;
+}).catch(()=>document.getElementById('app').textContent='Guide not found.');
+</script></body></html>

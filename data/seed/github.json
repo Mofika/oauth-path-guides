@@ -1,0 +1,135 @@
+{
+  "slug": "github",
+  "app": "GitHub",
+  "website": "https://github.com",
+  "mode": "seed",
+  "generated_at": "2026-12-05",
+  "last_checked": "2026-12-07",
+  "verdict": {
+    "difficulty": "easy",
+    "time": {
+      "min_days": 0,
+      "max_days": 1,
+      "basis": "inferred"
+    },
+    "effort": "low",
+    "summary": "Self-serve: the registration flow in GitHub's docs has no review step, so you can register an OAuth App (or GitHub App) in minutes. The real decisions are OAuth App vs GitHub App (GitHub recommends GitHub Apps) and handling organizations: when an org has OAuth app access restrictions on, members must request an owner's approval before your app can access org data.",
+    "biggest_blocker": "Organization owners can restrict third-party OAuth apps, so some end users will need an owner to approve you.",
+    "ev": {
+      "level": "sourced",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+      "note": "Org approval confirmed on GitHub's docs. 'No review needed' is inferred from the registration page listing no review step; time is an estimate."
+    }
+  },
+  "path": [
+    {
+      "step": "Choose OAuth App vs GitHub App",
+      "detail": "GitHub's page says to consider a GitHub App instead: it uses fine-grained permissions, gives users more control over repository access, and uses short-lived tokens. OAuth Apps can only act on behalf of a user.",
+      "owner": "you",
+      "est": "15 min",
+      "ev": {
+        "level": "sourced",
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Register the app",
+      "detail": "Settings > Developer settings > OAuth apps > New OAuth App. Fields: application name, homepage URL, optional description, authorization callback URL (up to 10), optional Enable Device Flow, and the 'Expire user access tokens' checkbox. A user or org can own up to 100 OAuth apps.",
+      "owner": "agent",
+      "est": "5 min",
+      "ev": {
+        "level": "sourced",
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Store client ID/secret and implement the code flow",
+      "detail": "Agent can scaffold the redirect handler and token exchange. If you keep token expiry on, also implement refresh.",
+      "owner": "agent",
+      "est": "30-60 min",
+      "ev": {
+        "level": "uncertain",
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+        "note": "Agent-capability and time are inferred, not documented."
+      }
+    },
+    {
+      "step": "Handle org approval for your users",
+      "detail": "If an org has OAuth app access restrictions enabled, members must request approval from an owner before they can authorize your app for org resources. Add this to your connect UX and tell users how to request access.",
+      "owner": "you",
+      "est": "varies",
+      "ev": {
+        "level": "sourced",
+        "url": "https://docs.github.com/en/account-and-profile/how-tos/organization-membership/requesting-organization-approval-for-oauth-apps",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "Account on GitHub",
+      "required": true,
+      "note": "You can register under a personal account or an organization where you are an admin. Whether a free account is enough was not checked.",
+      "ev": {
+        "level": "uncertain",
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+        "note": "Free-plan claim not found on the page."
+      }
+    },
+    {
+      "item": "Privacy policy / publisher verification",
+      "required": false,
+      "note": "Not part of the registration steps; Marketplace listing has separate requirements that were not checked.",
+      "ev": {
+        "level": "uncertain",
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+        "note": "Marketplace requirements not read."
+      }
+    }
+  ],
+  "scopes_gotchas": [
+    {
+      "text": "CORRECTED: new OAuth Apps have 'Expire user access tokens' enabled by default (short-lived tokens with refresh). Uncheck it only if your code doesn't yet support expiring tokens. The earlier draft said tokens don't expire by default, which this page contradicts.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "OAuth Apps use coarse scopes (e.g. `repo`); GitHub Apps use fine-grained permissions. Exact scope breadth was not checked.",
+      "ev": {
+        "level": "uncertain",
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+        "note": "Scopes page not read."
+      }
+    },
+    {
+      "text": "Per GitHub's enterprise-cloud docs, new organizations have OAuth app access restrictions enabled by default; owners can disable them.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+        "note": "Read on the enterprise-cloud docs; verify it applies to your plan."
+      }
+    }
+  ],
+  "if_blocked": [
+    {
+      "text": "If org members cannot authorize, they can use Settings > Applications > Authorized OAuth Apps > Request access; an owner approves under the org's Third-party Access > OAuth app policy.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "tested_notes": "Pages read on 2026-12-07 (creating an OAuth app; org approval and restrictions). The registration flow has NOT yet been performed hands-on. Mark steps as tested only after doing so.",
+  "sources": [
+    "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+    "https://docs.github.com/en/account-and-profile/how-tos/organization-membership/requesting-organization-approval-for-oauth-apps",
+    "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"
+  ]
+}

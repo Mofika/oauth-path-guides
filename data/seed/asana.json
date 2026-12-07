@@ -1,0 +1,193 @@
+{
+  "slug": "asana",
+  "app": "Asana",
+  "website": "https://asana.com",
+  "mode": "seed",
+  "generated_at": "2026-12-07",
+  "last_checked": "2026-12-07",
+  "verdict": {
+    "difficulty": "moderate",
+    "time": {
+      "min_days": 7,
+      "max_days": 30,
+      "basis": "docs"
+    },
+    "effort": "medium",
+    "summary": "Building and testing is self-serve, but making your app available to any Asana workspace beyond your own organization requires submitting it for review. Asana aims to give an initial response within one week; apps using app components also get a security and QA review.",
+    "biggest_blocker": "App review is required to distribute to any workspace; scope registration mistakes cause forbidden_scopes errors.",
+    "ev": {
+      "level": "sourced",
+      "url": "https://developers.asana.com/docs/publish-your-app",
+      "note": "Review requirement and one-week initial-response target are documented; the 30-day upper bound is an inferred estimate."
+    }
+  },
+  "path": [
+    {
+      "step": "Sign in to the developer console and create an app",
+      "detail": "Developer console is 'My apps' at app.asana.com/0/my-apps. Needs your Asana login.",
+      "owner": "you",
+      "est": "10 min",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/jd/docs/oauth",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Register a redirect URL and your scopes",
+      "detail": "Choose Full permissions or a specific list of scopes at registration; only registered scopes are accepted at authorization.",
+      "owner": "you",
+      "est": "10 min",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/jd/docs/oauth",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Implement the auth code flow",
+      "detail": "Authorize at /-/oauth_authorize, exchange at /-/oauth_token, pass only registered scopes. Agent can scaffold.",
+      "owner": "agent",
+      "est": "2-4 hours",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/jd/docs/oauth",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Complete the listing pre-flight",
+      "detail": "Icon, images, short and long description (250+ characters), company info, support URL and privacy policy URL. Agent can draft copy.",
+      "owner": "you",
+      "est": "1 day",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Submit for review and wait",
+      "detail": "The app is locked from edits during review; you are emailed the outcome. First response target is one week.",
+      "owner": "provider_wait",
+      "est": "1 week+",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Publish after approval",
+      "detail": "Use the Publish app button once the approval email arrives.",
+      "owner": "you",
+      "est": "5 min",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "Submission for review",
+      "required": true,
+      "note": "Needed only if you want the app available to any workspace beyond your own organization or listed in the app directory; not needed for internal tools or testing.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "Privacy policy URL and support URL",
+      "required": true,
+      "note": "Part of the submission checklist.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "Redirect URL",
+      "required": true,
+      "note": "Registered in the OAuth settings.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/jd/docs/oauth",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "Security checklist (app components only)",
+      "required": false,
+      "note": "Apps built with app components get extra security review and QA.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "scopes_gotchas": [
+    {
+      "text": "Register scopes before requesting them: an unregistered scope shows a forbidden_scopes error on the authorization page.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/jd/docs/oauth",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "At registration you either toggle Full permissions or choose specific scopes. If no scope is sent, the default scope applies only to apps registered with Full permissions.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/jd/docs/oauth",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Changing the scopes your app requests requires users to re-authorize.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://forum.asana.com/t/new-oauth-permission-scopes/1048556",
+        "note": "From an Asana staff changelog post on the forum."
+      }
+    }
+  ],
+  "if_blocked": [
+    {
+      "text": "If the review fails, Asana emails the required changes and you resubmit for re-review.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Community threads describe slow or unanswered reviews; the official target is an initial response within a week.",
+      "ev": {
+        "level": "uncertain",
+        "url": "https://forum.asana.com/t/app-approval-taking-too-long/900643",
+        "note": "Thread title only; content not read."
+      }
+    },
+    {
+      "text": "Fallback while waiting: use the app inside your own organization or dev environment, which needs no review.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "tested_notes": "Pages read on 2026-12-07. No setup was performed hands-on, so nothing is marked tested. Time estimates are not published by the provider unless stated.",
+  "sources": [
+    "https://developers.asana.com/docs/publish-your-app",
+    "https://developers.asana.com/jd/docs/oauth",
+    "https://forum.asana.com/t/new-oauth-permission-scopes/1048556",
+    "https://developers.asana.com/docs/oauth-scopes.md"
+  ]
+}

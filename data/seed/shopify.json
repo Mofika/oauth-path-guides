@@ -1,0 +1,182 @@
+{
+  "slug": "shopify",
+  "app": "Shopify",
+  "website": "https://shopify.dev",
+  "mode": "seed",
+  "generated_at": "2026-12-07",
+  "last_checked": "2026-12-07",
+  "verdict": {
+    "difficulty": "moderate",
+    "time": {
+      "min_days": 3,
+      "max_days": 30,
+      "basis": "inferred"
+    },
+    "effort": "medium",
+    "summary": "OAuth itself is standard, but listing in the Shopify App Store means passing Shopify's review: mandatory compliance webhooks, a privacy policy, a screencast with test credentials, billing through Shopify, and a clean install flow. Missing compliance webhooks gets the app rejected.",
+    "biggest_blocker": "App Store review round trips against Shopify's requirements.",
+    "ev": {
+      "level": "sourced",
+      "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
+      "note": "Review requirements documented; no review time published, so the 3-30 day range is an inferred estimate."
+    }
+  },
+  "path": [
+    {
+      "step": "Create the app in the Dev Dashboard",
+      "detail": "Apps and webhook versions are managed in Dev Dashboard (dev.shopify.com/dashboard). Whether a separate Partner account is still required was not confirmed.",
+      "owner": "you",
+      "est": "30 min",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/build/webhooks/subscribe.md",
+        "note": "Dev Dashboard confirmed; Partner account requirement not confirmed."
+      }
+    },
+    {
+      "step": "Implement OAuth install flow",
+      "detail": "The app must authorize using OAuth immediately on install, even for returning merchants, and shouldn't use pop-up windows for OAuth.",
+      "owner": "agent",
+      "est": "1-2 days",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Subscribe to the mandatory compliance webhooks",
+      "detail": "customers/data_request, customers/redact and shop/redact, verifying the HMAC. Agent can scaffold these.",
+      "owner": "agent",
+      "est": "1 day",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/webhooks/configuration/mandatory-webhooks",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Prepare the listing and review materials",
+      "detail": "Privacy policy, support details, billing via Shopify, setup instructions, a screencast, and valid test credentials if you integrate third-party platforms.",
+      "owner": "you",
+      "est": "2-3 days",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Submit for review and iterate",
+      "detail": "If compliance webhooks are missing or don't respond correctly, the app is rejected and must be fixed before another review.",
+      "owner": "provider_wait",
+      "est": "days to weeks",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/build/compliance/privacy-law-compliance",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "Privacy policy",
+      "required": true,
+      "note": "Required in the app listing.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "Mandatory compliance webhooks",
+      "required": true,
+      "note": "Every app distributed through the App Store must subscribe to them.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/webhooks/configuration/mandatory-webhooks",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "Shopify billing",
+      "required": true,
+      "note": "Charge through Shopify App Pricing / the Billing API per App Store requirement 1.2.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "Screencast and test credentials",
+      "required": true,
+      "note": "Needed for review preparation, especially when integrating third-party platforms.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "scopes_gotchas": [
+    {
+      "text": "Install must start with OAuth before any other step, and pop-ups shouldn't be used for OAuth or charge approval.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Request only the access scopes you need; they are shown on the merchant's grant page.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "An app that no longer reflects the core functionality submitted must be resubmitted for a full review.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "App name must be 30 characters or fewer and distinctive.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "if_blocked": [
+    {
+      "text": "Fix the identified problem and resubmit; the compliance-webhook rejection is explicit in the docs.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/build/compliance/privacy-law-compliance",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "If your app name can't be submitted in the listing form, contact Shopify Support.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "tested_notes": "Pages read on 2026-12-07. No setup was performed hands-on, so nothing is marked tested. Time estimates are not published by the provider unless stated.",
+  "sources": [
+    "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
+    "https://shopify.dev/docs/apps/build/compliance/privacy-law-compliance",
+    "https://shopify.dev/docs/apps/webhooks/configuration/mandatory-webhooks",
+    "https://shopify.dev/docs/apps/build/webhooks/subscribe.md"
+  ]
+}

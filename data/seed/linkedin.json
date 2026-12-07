@@ -1,0 +1,191 @@
+{
+  "slug": "linkedin",
+  "app": "LinkedIn",
+  "website": "https://developer.linkedin.com",
+  "mode": "seed",
+  "generated_at": "2026-12-07",
+  "last_checked": "2026-12-07",
+  "verdict": {
+    "difficulty": "gated",
+    "time": {
+      "min_days": 7,
+      "max_days": 60,
+      "basis": "inferred"
+    },
+    "effort": "high",
+    "summary": "Sign in and basic posting are self-serve, but almost everything else (advertising, Community Management, Sales Navigator, talent) needs explicit LinkedIn approval or a partner program. Marketing products also require a LinkedIn Page and a vetting process, and some access is closed entirely.",
+    "biggest_blocker": "Product approval: LinkedIn vets your company and use case, and a rejected app cannot simply reapply.",
+    "ev": {
+      "level": "sourced",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "note": "Gating is documented; the 7-60 day range is an inferred estimate."
+    }
+  },
+  "path": [
+    {
+      "step": "Make sure you have a LinkedIn Page",
+      "detail": "Marketing products need a company Page associated with the app, and the Page admin must verify the app.",
+      "owner": "you",
+      "est": "1 day",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/gl-es/linkedin/marketing/quick-start",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Create a developer app in the Developer Portal",
+      "detail": "Portal > My Apps > Create App; associate the Page.",
+      "owner": "you",
+      "est": "15 min",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Add the self-serve products",
+      "detail": "Sign In with LinkedIn using OpenID Connect (profile, email) and Share on LinkedIn (w_member_social) can be added from the Products tab by any developer.",
+      "owner": "you",
+      "est": "5 min",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Request gated products",
+      "detail": "For Advertising API or Community Management API, complete the access form; a vetting survey must be completed within 21 days of being triggered.",
+      "owner": "you",
+      "est": "1-2 hours",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Wait for review, then upgrade tier if needed",
+      "detail": "Community Management goes Development tier first, then Standard tier, which needs a screen recording of your app and test credentials.",
+      "owner": "provider_wait",
+      "est": "weeks",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "LinkedIn Page verified by its admin",
+      "required": true,
+      "note": "Application verified by the associated LinkedIn Page is listed as a prerequisite for Community Management access.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "Verified organization website and domain",
+      "required": true,
+      "note": "Listed as a prerequisite for Community Management access.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "Screen recording and test credentials",
+      "required": false,
+      "note": "Required to move Community Management to Standard tier.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/gl-es/linkedin/marketing/quick-start",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "Use-case approval",
+      "required": true,
+      "note": "Most permissions and partner programs need explicit approval; only open permissions are available without it.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "scopes_gotchas": [
+    {
+      "text": "Open permissions only: profile, email (Sign In with LinkedIn using OpenID Connect) and w_member_social (Share on LinkedIn). Everything else needs approval.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Compliance permissions (r_compliance, w_compliance) are closed and cannot be requested.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Community Management API must be the only product on its developer app; if the app already has other products, the request button is greyed out and you need a new app on the same Page.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Marketing API versions are sunset on a schedule; build against a current version.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-api-migration-guide",
+        "note": "Page announces specific version sunsets; check the current version before building."
+      }
+    }
+  ],
+  "if_blocked": [
+    {
+      "text": "If a Community Management application is rejected, you cannot reapply with the same app; review the qualifications and create a new app.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/de-ch/linkedin/marketing/community-management/community-management-api-migration-guide?view=li-lms-2023-07",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Check My Apps > Products to confirm the product shows as Approved before debugging API errors.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Fallback: build on the open permissions, or use a managed OAuth app that already holds approved access. Not verified here.",
+      "ev": {
+        "level": "uncertain",
+        "url": "",
+        "note": "Fallback suggestion, not from LinkedIn docs."
+      }
+    }
+  ],
+  "tested_notes": "Pages read on 2026-12-07. No setup was performed hands-on, so nothing is marked tested. Time estimates are not published by the provider unless stated.",
+  "sources": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+    "https://learn.microsoft.com/gl-es/linkedin/marketing/quick-start",
+    "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-api-migration-guide"
+  ]
+}

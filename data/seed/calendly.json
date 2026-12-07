@@ -1,0 +1,196 @@
+{
+  "slug": "calendly",
+  "app": "Calendly",
+  "website": "https://calendly.com",
+  "mode": "seed",
+  "generated_at": "2026-12-07",
+  "last_checked": "2026-12-07",
+  "verdict": {
+    "difficulty": "easy",
+    "time": {
+      "min_days": 0,
+      "max_days": 1,
+      "basis": "inferred"
+    },
+    "effort": "low",
+    "summary": "Self-serve: create an OAuth app in Calendly's developer tools in minutes, starting with a Sandbox app and adding a separate Production app for real users. The real work is PKCE (required for every app), choosing scopes, and saving credentials that are shown only once.",
+    "biggest_blocker": "You must copy the client secret and webhook signing key immediately; they cannot be viewed again.",
+    "ev": {
+      "level": "sourced",
+      "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+      "note": "Setup steps documented; no review step appears in the docs read. The time estimate is inferred."
+    }
+  },
+  "path": [
+    {
+      "step": "Log in to Calendly and open Developer tools",
+      "detail": "Profile menu > Developer. If it's missing, manage apps at developer.calendly.com.",
+      "owner": "you",
+      "est": "5 min",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Create the OAuth app",
+      "detail": "App name (letters, numbers, hyphens, spaces), exactly one redirect URI, environment type (Sandbox or Production), and at least one scope.",
+      "owner": "you",
+      "est": "5 min",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Save client ID, client secret and webhook signing key",
+      "detail": "Calendly shows them once; you cannot view the secret or signing key again, and the client ID is not viewable again in Developer tools.",
+      "owner": "you",
+      "est": "2 min",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Implement authorization code flow with PKCE (S256)",
+      "detail": "Redirect to auth.calendly.com/oauth/authorize with a code challenge; exchange the code at auth.calendly.com/oauth/token. Agent can scaffold.",
+      "owner": "agent",
+      "est": "2-3 hours",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "step": "Create a separate Production app for real users",
+      "detail": "Calendly recommends starting in Sandbox; Production redirect URIs must be https.",
+      "owner": "you",
+      "est": "10 min",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "Calendly account",
+      "required": true,
+      "note": "Log in or sign up to reach Developer tools. Whether a paid plan is needed for any API features was not confirmed.",
+      "ev": {
+        "level": "uncertain",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "note": "Plan requirements not found on the page."
+      }
+    },
+    {
+      "item": "PKCE with S256",
+      "required": true,
+      "note": "Every OAuth app must use it; requests without a code challenge fail.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "At least one scope",
+      "required": true,
+      "note": "Select at least one scope when creating the app.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "item": "Review or approval",
+      "required": false,
+      "note": "No review step appears in the pages read; not confirmed that none exists.",
+      "ev": {
+        "level": "uncertain",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "note": "Absence of a review step is an inference."
+      }
+    }
+  ],
+  "scopes_gotchas": [
+    {
+      "text": "PKCE is required for every OAuth app, not just mobile or native apps.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "A :write scope implicitly includes the matching :read scope.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "New OAuth apps get no API access until scopes are explicitly requested and approved; legacy apps keep full access.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Sandbox allows https and http on localhost redirect URIs; Production allows https only.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Webhooks need webhooks:write plus the related read scopes for the event family.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "Refresh tokens appear to be single-use and rotated; Calendly has a dedicated guide. Confirm the exact behavior before building.",
+      "ev": {
+        "level": "uncertain",
+        "url": "https://developer.calendly.com/docs/authentication/refresh-token-rotation-guide",
+        "note": "Inferred from a guide title; page not read."
+      }
+    }
+  ],
+  "if_blocked": [
+    {
+      "text": "A 403 about missing scopes means the requested scopes don't cover the endpoint, or the user declined some; re-authorize to add scopes.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    },
+    {
+      "text": "If Developer isn't in your profile menu, your account is still being moved; use developer.calendly.com instead.",
+      "ev": {
+        "level": "sourced",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "note": "Page read 2026-12-07; not performed hands-on."
+      }
+    }
+  ],
+  "tested_notes": "Pages read on 2026-12-07. No setup was performed hands-on, so nothing is marked tested. Time estimates are not published by the provider unless stated.",
+  "sources": [
+    "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "https://developer.calendly.com/docs/authentication/scopes"
+  ]
+}
